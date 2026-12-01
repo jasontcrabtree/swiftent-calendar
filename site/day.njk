@@ -8,4 +8,5 @@ permalink: "day-{{ day.number }}/index.html"
 ---
 <nav><a href="../">Swiftent Calendar</a></nav>
 <header><p>December {{ day.number | int }}</p><h1>{{ day.title | escape }}</h1></header>
+<div class="brief">{{ day.brief | replace("](assets/", "](../assets/") | renderContent("md") | safe }}</div>
 <img class="screen" src="../screenshots/{{ day.file }}" alt="Day {{ day.number }} iPhone design for {{ day.title | escape }}">

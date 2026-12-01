@@ -19,6 +19,15 @@ layout: base.njk
   <span class="bullet" id="remaining">24</span>
   <div><h2 id="count-label">December</h2><p class="end-date">December 24, 2026</p></div>
 </section>
+<section aria-label="Daily task" class="daily-task">
+  {% for task in tasks %}
+  <article data-day="{{ task.number | int }}"{% if not loop.first %} hidden{% endif %}>
+    <p>December {{ task.number | int }} · Daily task</p>
+    <h2>{{ task.title | escape }}</h2>
+    <div class="brief">{{ task.brief | renderContent("md") | safe }}</div>
+  </article>
+  {% endfor %}
+</section>
 <script>
   function updateCountdown() {
     const today = new Date();
@@ -26,6 +35,10 @@ layout: base.njk
     const days = Math.max(0, (Date.UTC(2026, 11, 24) - midnight) / 86400000);
     document.getElementById("remaining").textContent = String(days).padStart(2, "0");
     document.getElementById("count-label").textContent = days === 0 ? "Countdown complete" : days === 1 ? "Day to go" : "Days to go";
+    const taskDay = Math.min(24, Math.max(1, 24 - days));
+    for (const task of document.querySelectorAll("[data-day]")) {
+      task.hidden = Number(task.dataset.day) !== taskDay;
+    }
     const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
     setTimeout(updateCountdown, next - today);
   }

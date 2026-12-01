@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if day %}Day {{ day.number }} · {{ day.title | escape }} | {% endif %}Swiftent Calendar</title>
+  <link rel="icon" type="image/svg+xml" href="{% if day %}../{% endif %}favicon.svg">
   <link rel="stylesheet" href="{% if day %}../{% endif %}style.css">
 </head>
 <body><main>{{ content | safe }}</main></body>

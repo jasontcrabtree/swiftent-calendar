@@ -1,11 +1,9 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
+
+import tasks from "./tasks.js";
 
 export default function () {
-  const calendar = readFileSync("README.md", "utf8");
-  const titles = new Map(Array.from(
-    calendar.matchAll(/^### (\d{2}) · (.+)$/gm),
-    ([, number, title]) => [number, title],
-  ));
+  const briefs = new Map(tasks().map(task => [task.number, task]));
 
   const days = new Map();
   for (const file of readdirSync("screenshots", { withFileTypes: true })) {
@@ -13,9 +11,9 @@ export default function () {
     const match = /^(\d{1,2})\.(png|jpe?g|webp)$/i.exec(file.name);
     if (!match) continue;
     const number = match[1].padStart(2, "0");
-    if (!titles.has(number)) continue;
+    if (!briefs.has(number)) continue;
     if (days.has(number)) throw new Error(`Keep one screenshot for day ${number} in screenshots/.`);
-    days.set(number, { number, title: titles.get(number), file: file.name });
+    days.set(number, { ...briefs.get(number), file: file.name });
   }
   return [...days.values()].sort((a, b) => a.number.localeCompare(b.number));
 }

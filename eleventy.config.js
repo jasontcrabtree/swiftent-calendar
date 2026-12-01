@@ -1,4 +1,9 @@
+import { RenderPlugin } from "@11ty/eleventy";
+
 export default function (config) {
+  config.addPlugin(RenderPlugin);
+  config.addPassthroughCopy("assets");
+  config.addPassthroughCopy("site/favicon.svg");
   config.addFilter("hasDay", (days, number) => days.some(day => day.number === number));
   config.addWatchTarget("screenshots/");
   config.addWatchTarget("README.md");
