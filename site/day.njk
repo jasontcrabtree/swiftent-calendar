@@ -1,0 +1,11 @@
+---
+layout: base.njk
+pagination:
+  data: days
+  size: 1
+  alias: day
+permalink: "day-{{ day.number }}/index.html"
+---
+<nav><a href="../">Swiftent Calendar</a></nav>
+<header><p>December {{ day.number | int }}</p><h1>{{ day.title | escape }}</h1></header>
+<img class="screen" src="../screenshots/{{ day.file }}" alt="Day {{ day.number }} iPhone design for {{ day.title | escape }}">

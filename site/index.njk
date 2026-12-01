@@ -1,0 +1,44 @@
+---
+layout: base.njk
+---
+<header class="station">
+  <div class="mast"><span>December 2026</span><a href="{{ repositoryUrl }}">GitHub</a></div>
+  <h1>Swiftent Calendar</h1>
+</header>
+<section class="progress" aria-label="Completed designs">
+  <div class="progress-label"><strong>Daily progress</strong><span>{{ days.length }} / 24</span></div>
+  <ol class="stops">
+    {% for n in range(1, 25) %}
+      {% set number = ("0" + n).slice(-2) %}
+      {% set complete = days | hasDay(number) %}
+      <li>{% if complete %}<a href="day-{{ number }}/" aria-label="Day {{ n }}, completed"><i aria-hidden="true">✓</i>{{ number }}</a>{% else %}<span aria-label="Day {{ n }}, incomplete"><i aria-hidden="true"></i>{{ number }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="countdown" aria-label="Calendar countdown">
+  <span class="bullet" id="remaining">24</span>
+  <div><h2 id="count-label">December</h2><p class="end-date">December 24, 2026</p></div>
+</section>
+<script>
+  function updateCountdown() {
+    const today = new Date();
+    const midnight = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const days = Math.max(0, (Date.UTC(2026, 11, 24) - midnight) / 86400000);
+    document.getElementById("remaining").textContent = String(days).padStart(2, "0");
+    document.getElementById("count-label").textContent = days === 0 ? "Countdown complete" : days === 1 ? "Day to go" : "Days to go";
+    const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    setTimeout(updateCountdown, next - today);
+  }
+  updateCountdown();
+</script>
+{% if days.length %}
+<ul class="grid">
+  {% for day in days %}
+  <li><a class="tile" href="day-{{ day.number }}/">
+    <div class="thumbnail"><img src="screenshots/{{ day.file }}" alt="" loading="lazy"></div>
+    <span class="date">December {{ day.number | int }}</span>
+    <strong>{{ day.title | escape }}</strong>
+  </a></li>
+  {% endfor %}
+</ul>
+{% endif %}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if day %}Day {{ day.number }} · {{ day.title | escape }} | {% endif %}Swiftent Calendar</title>
+  <link rel="stylesheet" href="{% if day %}../{% endif %}style.css">
+</head>
+<body><main>{{ content | safe }}</main></body>
+</html>
