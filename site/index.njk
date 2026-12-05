@@ -5,13 +5,17 @@ layout: base.njk
   <div class="mast"><span>December 2026</span><a href="{{ repositoryUrl }}">GitHub</a></div>
   <h1>Swiftent Calendar</h1>
 </header>
-<section class="progress" aria-label="Completed designs">
-  <div class="progress-label"><strong>Daily progress</strong><span>{{ days.length }} / 24</span></div>
+<section class="progress" aria-label="Daily lessons">
+  <div class="progress-label"><strong>Daily lessons</strong><span>{{ days.length }} / 24 completed</span></div>
   <ol class="stops">
-    {% for n in range(1, 25) %}
-      {% set number = ("0" + n).slice(-2) %}
-      {% set complete = days | hasDay(number) %}
-      <li>{% if complete %}<a href="day-{{ number }}/" aria-label="Day {{ n }}, completed"><i aria-hidden="true">✓</i>{{ number }}</a>{% else %}<span aria-label="Day {{ n }}, incomplete"><i aria-hidden="true"></i>{{ number }}</span>{% endif %}</li>
+    {% for task in tasks %}
+      {% set complete = days | hasDay(task.number) %}
+      <li{% if not complete %} data-release="{{ task.number }}"{% endif %}>
+        <a href="day-{{ task.number }}/" aria-label="Day {{ task.number }}, {{ task.title | escape }}{% if complete %}, completed{% endif %}">
+          <i aria-hidden="true">{% if complete %}✓{% endif %}</i>{{ task.number }}
+        </a>
+        {% if not complete %}<span hidden><i aria-hidden="true"></i>{{ task.number }}</span>{% endif %}
+      </li>
     {% endfor %}
   </ol>
 </section>
@@ -36,6 +40,11 @@ layout: base.njk
     document.getElementById("remaining").textContent = String(days).padStart(2, "0");
     document.getElementById("count-label").textContent = days === 0 ? "Countdown complete" : days === 1 ? "Day to go" : "Days to go";
     const taskDay = Math.min(24, Math.max(1, 24 - days));
+    for (const stop of document.querySelectorAll("[data-release]")) {
+      const available = Number(stop.dataset.release) <= taskDay;
+      stop.querySelector("a").hidden = !available;
+      stop.querySelector("span").hidden = available;
+    }
     for (const task of document.querySelectorAll("[data-day]")) {
       task.hidden = Number(task.dataset.day) !== taskDay;
     }

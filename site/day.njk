@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 pagination:
-  data: days
+  data: tasks
   size: 1
   alias: day
 permalink: "day-{{ day.number }}/index.html"
@@ -9,4 +9,12 @@ permalink: "day-{{ day.number }}/index.html"
 <nav><a href="../">Swiftent Calendar</a></nav>
 <header><p>December {{ day.number | int }}</p><h1>{{ day.title | escape }}</h1></header>
 <div class="brief">{{ day.brief | replace("](assets/", "](../assets/") | renderContent("md") | safe }}</div>
-<img class="screen" src="../screenshots/{{ day.file }}" alt="Day {{ day.number }} iPhone design for {{ day.title | escape }}">
+<details class="brief">
+  <summary>Peek at a hint</summary>
+  {{ day.hint | replace("](assets/", "](../assets/") | renderContent("md") | safe }}
+</details>
+{% for design in days %}
+{% if design.number == day.number %}
+<img class="screen" src="../screenshots/{{ design.file }}" alt="Day {{ day.number }} iPhone design for {{ day.title | escape }}">
+{% endif %}
+{% endfor %}

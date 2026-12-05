@@ -26,7 +26,7 @@ strong { font-size: 1.25rem; }
 .stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(24, 1fr); gap: .25rem; }
 .stops li > * { display: grid; justify-items: center; gap: .25rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .stops i { display: grid; place-items: center; border: 2px solid #242424; border-radius: 1px; width: 1.15rem; height: 1.15rem; font: bold .9rem/1 Helvetica, Arial, sans-serif; }
-.stops a i { background: #242424; color: white; }
+.stops a i:not(:empty) { background: #242424; color: white; }
 .countdown { background: #242424; color: white; padding: clamp(1.25rem, 4vw, 3rem); display: flex; align-items: center; gap: clamp(1rem, 4vw, 3rem); margin-bottom: 2.5rem; }
 .bullet { display: grid; place-items: center; min-width: 1.6em; padding: 0 .12em; aspect-ratio: 1; border-radius: 50%; color: #242424; background: white; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1; font-weight: bold; letter-spacing: -.06em; }
 .countdown h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 3.75rem); line-height: 1; letter-spacing: -.045em; }
@@ -37,3 +37,8 @@ strong { font-size: 1.25rem; }
 .daily-task { border-top: 3px solid; padding-top: .5rem; margin-bottom: 2.5rem; }
 .daily-task h2 { font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.04em; margin: .5rem 0 1rem; }
 .brief { max-width: 65ch; margin-bottom: 2rem; }
+
+.stops [hidden] { display: none; }
+.stops span { opacity: .5; }
+.stops a { min-height: 44px; font-weight: bold; }
+summary { cursor: pointer; }
